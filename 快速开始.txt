@@ -1,0 +1,21 @@
+Madeira 快速开始｜无需编程
+
+安装文件放在 ipa 文件夹内，先读 ipa/README.md。按系统和用途选包，不要全部安装。LocalDevVPN 副本验签失败，请勿安装或转发。
+
+只续签（所有系统含 18.x）：直接看 docs/07-升级与续签.md 的「只延长有效期」，不要重新配对或安装新版。
+
+1. 打开「设置 → 通用 → 关于本机」。先读 docs/00-设备兼容性检查.md，或用辅助菜单选 5。无需升级系统。
+   18.x：只读 docs/10-iOS18旧系统适配.md 和其中的外部 StikDebug 试用步骤，跳过下方常规安装。
+   17.x 或更早：停止安装 0.3.30，保留现有应用。其他未知版本先核实。
+   26 / 27：继续以下步骤。已有应用只想续签，先看 docs/07-升级与续签.md。
+2. 准备数据线、Wi-Fi 和自己的 Apple 账号。没有 LocalDevVPN 时请先读 docs/01-安装前准备.md，按顺序导入 WireGuard 配置、安装 SideStore、启用隧道并验证 SideStore 自刷新。
+3. 打开 docs 文件夹，Mac 读 02，Windows 读 03。安装成功后应看到 Madeira 的设置或游戏库。教程里的 .md 文件可用文本编辑器打开。
+4. 读 04 完成本机配对、VPN 和 Enable JIT。JIT 亮绿再试游戏。只显示 Paired 还不够。
+5. 读 05 导入自己的游戏，读 06 配手柄。先用新存档试一次退出和读取。记下到期时间，提前两天刷新。
+6. 遇到错误先读 08。换机、卸载看 09。不要把验证码、密码或配对文件发给任何人。
+
+官方下载和带图演示
+https://github.com/willfaust/Madeira/releases/latest
+https://github.com/willfaust/Madeira/blob/v0.3.30/docs/guides/01-install-madeira.md
+
+想让 AI 帮忙？让它打开本文件夹，把「AI安装提示词.txt」里的第一段发给它。

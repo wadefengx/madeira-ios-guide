@@ -1,0 +1,4 @@
+interface:
+  display_name: "Madeira 安装、升级与续签"
+  short_description: "在 iPad 或 iPhone 上安装或更新 Madeira，验证续签、JIT 和手柄设置"
+  default_prompt: "请用 $madeira-ipad 检查我的设备，从当前进度继续安装或排障。"
