@@ -1,0 +1,28 @@
+name: Mirror verified IPA files
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/mirror-ipa.yml]
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download and verify both upstream files
+        run: |
+          set -euo pipefail
+          curl -fLsS --retry 3 -O https://github.com/willfaust/Madeira/releases/download/v0.3.30/Madeira-0.3.30.ipa
+          curl -fLsS --retry 3 -O https://github.com/StikDebug/StikDebug/releases/download/3.4.0/StikDebug-3.4.0.ipa
+          sha256sum -c - <<'SUMS'
+          258c344a07540876ceccacab9577ada3f82739b8e383059bbbd1f55d8dc68466  Madeira-0.3.30.ipa
+          15267b067ee7c7db6d43208fbb644402ee022bc27d1b26ef16247306e88a00aa  StikDebug-3.4.0.ipa
+          SUMS
+      - name: Upload only to the existing draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/wadefengx/madeira-ios-guide/releases/500491373 | jq -e '.draft and .tag_name == "madeira-0.3.30"'
+          gh release upload madeira-0.3.30 Madeira-0.3.30.ipa StikDebug-3.4.0.ipa --repo wadefengx/madeira-ios-guide
