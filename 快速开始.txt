@@ -1,6 +1,6 @@
 Madeira 快速开始｜无需编程
 
-安装文件放在 ipa 文件夹内，先读 ipa/README.md。按系统和用途选包，不要全部安装。LocalDevVPN 副本验签失败，请勿安装或转发。
+安装文件请从 https://github.com/wadefengx/madeira-ios-guide/releases/tag/madeira-0.3.30 下载，先读 ipa/README.md。按系统和用途选包，不要全部安装。LocalDevVPN 副本验签失败，请勿安装或转发。
 
 只续签（所有系统含 18.x）：直接看 docs/07-升级与续签.md 的「只延长有效期」，不要重新配对或安装新版。
 

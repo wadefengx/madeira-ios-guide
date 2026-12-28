@@ -9,7 +9,7 @@
 
 ## 2026-12-28 · 随包安装文件
 
-新增 [ipa 目录与摘要清单](ipa/README.md)。包含 Madeira、可选 StikDebug 及用户提供的 LocalDevVPN 副本。没有使用这些副本执行安装或开启 VPN。
+新增 [ipa 目录与摘要清单](ipa/README.md)。GitHub 版只在 Release 提供 Madeira 和可选的 StikDebug。没有使用这些副本执行安装或开启 VPN。
 
 ## 2026-12-28 · 老设备检查
 

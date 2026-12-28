@@ -18,6 +18,6 @@
 
 [可选辅助工具](tools/README.md) · [独立 Skill](skills/madeira-ipad/SKILL.md) · [无双手柄示例](examples/真三国无双4手柄配置.md) · [版本与验证范围](CHANGELOG.md)
 
-[IPA 安装包与校验说明](ipa/README.md)　按设备选择所需文件，无需全部安装。LocalDevVPN 副本验签失败，请勿安装，分享时排除「签名无效-勿安装」目录。免费账号优先使用 SideStore + WireGuard。
+[下载 Madeira 0.3.30 和可选的 StikDebug 3.4.0](https://github.com/wadefengx/madeira-ios-guide/releases/tag/madeira-0.3.30) · [校验说明](ipa/README.md)。源码 ZIP 不含 IPA。
 
 本包不含游戏或机主的个人签名资料。分享前不要混入自用重签包、配置、配对文件或日志。免费开发签名通常约七天，首次安装当天就记下刷新日期。
