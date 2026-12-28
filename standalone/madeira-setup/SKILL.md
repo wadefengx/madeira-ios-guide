@@ -5,6 +5,8 @@ description: 在 Mac 或 Windows 上协助机主给 iPhone、iPad 安装 Madeira
 
 # Madeira 安装与维护
 
+> Release 中的 LocalDevVPN 1.3.0 标有 `DO-NOT-INSTALL`，主程序和 VPN 扩展均未通过验签。仅供归档，不要安装、重签或授予 VPN 权限。
+
 只需本文件。可将它交给能读 Markdown 的 Agent，或放入其技能目录的 `madeira-setup/SKILL.md`。需要联网获取安装工具和发行包，无需原作者的电脑、脚本或账号。
 
 示例请求：“请按这份 Skill 检查我的设备，保留现有系统和数据，帮我安装 Madeira。遇到需要我本人操作的步骤，告诉我点哪里、成功后能看到什么。”

@@ -5,6 +5,8 @@ description: 在 iPad 或 iPhone 上判断 iOS 18 和老设备兼容性、首次
 
 # Madeira 安装、升级与续签
 
+> Release 中的 LocalDevVPN 1.3.0 标有 `DO-NOT-INSTALL`，主程序和 VPN 扩展均未通过验签。仅供归档，不要安装、重签或授予 VPN 权限。
+
 **仅续签先分流**　所有系统直接读 [仅续签](references/update.md)，保持版本，不进入下列安装或配对流程。
 
 **先读 [系统兼容性分流](references/compatibility.md)**。保留原系统。18.x 只按该页实验流程，跳过本页常规 1–3；17.x 及以下停止安装 0.3.30。未确认版本不写设备。仅续签保持版本。下面的常规安装面向 26 和 27。

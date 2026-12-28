@@ -11,9 +11,14 @@
 
 两份官方文件的主程序均未预签名。可用 SideStore 的 My Apps → + 选择对应本地 IPA，或在电脑签名工具中选择文件。不要重复安装。手动选包仍需联网完成账号验证、配对等步骤。以后要最新版本请重新核对发布页。
 
-## LocalDevVPN 副本仅供辨识，不要安装或分发
+## LocalDevVPN 1.3.0 仅供归档
 
-曾检查的 LocalDevVPN 1.3.0 副本未通过严格验签，未收录在仓库或 Release 中。
+Release 中的 LocalDevVPN 1.3.0 标有 `DO-NOT-INSTALL`，主程序和 VPN 扩展均未通过验签。仅供归档，不要安装、重签或授予 VPN 权限。
+
+[查看 Release 归档说明](https://github.com/wadefengx/madeira-ios-guide/releases/tag/madeira-0.3.30)。用户提供的文件仅在附件名增加警示前缀，内容未改动。以下摘要仅用于辨识该副本，不能证明来源或安全性，因此未加入上面两个官方包的校验清单。
+
+- 文件名 `DO-NOT-INSTALL-com.jkcoxson.LocalDevVPN_1.3.0_und3fined.ipa`
+- SHA-256 `812245542a367730c16ebb179fe1b6fb477a13d37e78d6645f084025cb4a4571`
 
 [作者说明](https://github.com/jkcoxson/LocalDevVPN#download)指出，以前下载过的用户可从 App Store 已购项目重新获取。自行构建或侧载需要具备 VPN 权限的付费开发者账号。免费账号可按[准备指南](../docs/01-安装前准备.md)配置 SideStore + WireGuard。
 

@@ -1,5 +1,7 @@
 # 04　让 Madeira 能运行游戏
 
+> Release 中的 LocalDevVPN 1.3.0 标有 `DO-NOT-INSTALL`，主程序和 VPN 扩展均未通过验签。仅供归档，不要安装、重签或授予 VPN 权限。
+
 > 先做[系统检查](00-设备兼容性检查.md)。18.x 改走[外部 StikDebug 实验路线](10-iOS18旧系统适配.md)，17.x 及以下停止安装 0.3.30。以下常规步骤适用于 26 / 27，勿自动升级系统。
 
 [目录](../README.md) · [官方 JIT 说明](https://github.com/willfaust/Madeira/blob/v0.3.30/docs/JIT.md) · [WireGuard 带图教程](https://github.com/willfaust/Madeira/blob/v0.3.30/docs/guides/16-jit-with-wireguard.md)

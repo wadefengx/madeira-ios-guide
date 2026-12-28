@@ -18,4 +18,4 @@
 | 用户数据 | 备份选择、键位、游戏启动、读档、断开电脑重试 |
 | 待处理 | 第一个失败步骤、已试操作、下一步 |
 
-[Release 附件](ipa/README.md) 仅按需选用，先比对 SHA256SUMS 和对应发布页。LocalDevVPN 副本签名无效，不安装、不重签、不分发。免费团队无对应 VPN 权限时沿用 WireGuard 路线。不要把机主数据、个人重签包、私钥或本地环境放入该目录。
+[Release 附件](ipa/README.md) 中仅按需选用 Madeira 和 StikDebug，先比对 SHA256SUMS 和对应发布页。Release 中的 LocalDevVPN 1.3.0 标有 `DO-NOT-INSTALL`，主程序和 VPN 扩展均未通过验签。仅供归档，不要安装、重签或授予 VPN 权限。免费团队无对应 VPN 权限时沿用 WireGuard 路线。不要把机主数据、个人重签包、私钥或本地环境放入该目录。
