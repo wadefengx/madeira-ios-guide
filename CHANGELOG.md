@@ -1,5 +1,10 @@
 # 版本记录
 
+## 2026-12-29 · Steam 游戏语言包提示
+
+- 补充 `Game language` 只保存选择、必须再点 `Download in <语言>` 安装语言包，并在 `Installed language` 确认生效后再启动的步骤。
+- 记录只提供繁体的游戏在全局简体下会回退英语的案例，并区分 `Compatibility → Windows language` 的代码页与字体设置。0.3.30 build 330 真机确认《NARUTO SHIPPUDEN: Ultimate Ninja STORM 4》切换成功。
+
 ## 2026-12-28 · LocalDevVPN 归档
 
 在原 Release 单独标记 LocalDevVPN 1.3.0 验签失败的副本。[归档说明](ipa/README.md)列出文件名和摘要。原有两个安装包及其校验清单不变。

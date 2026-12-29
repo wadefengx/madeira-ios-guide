@@ -62,6 +62,8 @@ description: 在 iPad 或 iPhone 上判断 iOS 18 和老设备兼容性、首次
 
 **Steam**　在支持该功能的版本从游戏库选 Sign in to Steam，由机主登录并选已拥有的游戏下载安装。冲突时先保留本地和云端两个版本。需要独立启动器、在线验证或特定驱动的游戏可能无法运行。[游戏库说明](https://github.com/willfaust/Madeira/blob/v0.3.30/docs/LIBRARY.md)
 
+**Steam 语言包**　游戏详情 → Steam → **Game language** 只保存首选语言，不会自动安装语言包。选好后必须在 **Installed language** 下方点 **`Download in <语言>`**（如 **`Download in 繁體中文`**），等校验和下载完成，并确认 **Installed language** 已更新，再启动游戏。单游戏选择会覆盖全局设置；只提供繁体的游戏在全局简体下会回退成英语，应给该游戏单独选 **繁體中文** 并下载。这与 **Compatibility → Windows language**（只控制 Wine 代码页和字体）不是同一项。若启动后仍是旧语言，按[故障表](references/troubleshooting.md)核对 `Installed language`，不要改 `appmanifest` 或游戏文件。
+
 ## 5　试跑与交付
 
 1. 先用默认设置进标题画面。再进一个能操作的场景，检查画面、声音和输入。黑屏时记录停在哪一帧。

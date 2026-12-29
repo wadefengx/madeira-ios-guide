@@ -70,6 +70,8 @@ description: 在 Mac 或 Windows 上协助机主给 iPhone、iPad 安装 Madeira
 
 经授权后，把机主有权使用的完整 Windows 游戏目录复制到「文件 → 我的 iPhone 或 iPad → Madeira → wine → drive_c → Games → 游戏名」，游戏库点 + 选择主程序。手柄先连蓝牙，再进游戏。通常先试 XInput，老游戏可试 XInput and DirectInput，切换后彻底退出游戏再开。菜单与战斗分别试。老设备先用低画质或游戏支持的 720p、30 FPS。用新槽保存，正常退出后读档，再断开电脑冷启动。
 
+Steam 游戏切换语言时，**Game details → Steam → Game language** 只保存首选语言，不会自动下载语言包。还要在 **Installed language** 下方点 **`Download in <语言>`**（例如 **`Download in 繁體中文`**），等下载和校验完成，并确认 **Installed language** 已更新后再启动。单游戏选择会覆盖全局设置；只提供繁体的游戏在全局简体下会回退成英语，应给该游戏单独选 **繁體中文** 并下载语言包。**Game details → Compatibility → Windows language** 只设置 Wine 的代码页和字体，不等同于安装 Steam 语言包。
+
 ## 5. 仅续签、更新与迁移
 
 **仅续签**：记录原版本、构建号、安装工具、签名团队和最早到期日及时区。保存退出，按机主要求核对键位。SideStore 先连接隧道，在 My Apps 刷新；AltStore 用原条目刷新；Sideloadly 沿用原账号和刷新功能；Xcode 沿用原团队、标识和签名工程。若只能强制升级、卸载或换团队，停止并说明。复核版本、构建号、键位未变，最早期限确实推后，应用能打开。免费签名通常约七天，按实际期限提前安排。看不到日期就写未验证。到此结束。
