@@ -1,5 +1,11 @@
 # 版本记录
 
+## 2026-12-29 · iPhone 真机基础可玩
+
+- 真机新增 **iPhone 18 Pro Max / iOS 27.3.1**：以免费开发签名安装 Madeira 0.3.30 build 330，使用机主已有的 LocalDevVPN 1.3.0 成功开启 JIT。只读迁入 iPad 上正在使用的《真三国无双 4 Special》目录、按键与存档后，机主确认「可以玩了」。
+- 运行日志记录游戏 present、60 Hz 窗口及 XInput 的 A、B、左摇杆输入；完整战斗与结算、主动存读档、长稳、脱机冷启动和续签未在本轮逐项验收，不外推到其他 iPhone 或系统版本。详细范围更新在[设备与游戏矩阵](docs/12-设备与游戏兼容性矩阵.md)、[手柄说明](docs/06-手柄适配.md)和受管 Skill。
+- 免费签名不包含需要额外权限的 VPN 扩展；不要把本案例理解为免费自签了 LocalDevVPN。新设备没有可用 LocalDevVPN 时仍按本指南走 SideStore + WireGuard。
+
 ## 2026-12-29 · Steam 游戏语言包提示
 
 - 补充 `Game language` 只保存选择、必须再点 `Download in <语言>` 安装语言包，并在 `Installed language` 确认生效后再启动的步骤。

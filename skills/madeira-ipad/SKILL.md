@@ -13,7 +13,7 @@ description: 在 iPad 或 iPhone 上判断 iOS 18 和老设备兼容性、首次
 
 **已有安装**先看[升级、续签和保留键位](references/update.md)。**首次安装**按下方 1–5 走。无法打开时查[故障表](references/troubleshooting.md)。无双手柄见[独立案例](references/dw4.md)。
 
-2026-12-28 核对 [0.3.30 安装说明](https://github.com/willfaust/Madeira/tree/v0.3.30)。上游面向 iOS / iPadOS 26 及以上。mini 8 实测同团队更新和启动，其他型号、首次安装和 WireGuard 路线需现场验证。后续先查[最新正式版](https://github.com/willfaust/Madeira/releases/latest)与对应标签的说明。下文 iPad 操作同样适用于提供相应入口的 iPhone。
+2026-12-29 核对 [0.3.30 安装说明](https://github.com/willfaust/Madeira/tree/v0.3.30)。上游面向 iOS / iPadOS 26 及以上。mini 8 实测同团队更新和启动；iPhone 18 Pro Max / iOS 27.3.1 实测免费开发签名首装、已有 LocalDevVPN 1.3.0 开 JIT，并运行《真三国无双 4 Special》，机主确认可玩。其他型号、全新设备的 LocalDevVPN 获取和 WireGuard 路线仍需现场验证。后续先查[最新正式版](https://github.com/willfaust/Madeira/releases/latest)与对应标签的说明。下文 iPhone 与 iPad 操作相同，系统入口按设备名称对应。
 
 ## 给接手的 Agent
 
@@ -67,7 +67,7 @@ description: 在 iPad 或 iPhone 上判断 iOS 18 和老设备兼容性、首次
 ## 5　试跑与交付
 
 1. 先用默认设置进标题画面。再进一个能操作的场景，检查画面、声音和输入。黑屏时记录停在哪一帧。
-2. 需要手柄时，先在系统蓝牙连上，再在该游戏设置选 XInput and DirectInput，彻底退出游戏后重新启动。老游戏可能需要屏幕键盘进入按键设置。只支持键盘的游戏可在 Madeira 选键盘映射，单独检查菜单和战斗。
+2. 需要手柄时，先在系统蓝牙连上，优先用默认或 XInput 路径进入游戏；没反应再在该游戏设置选 XInput and DirectInput，彻底退出游戏后重新启动。以启动日志和真机结果为准，不把库中的 `controllerMode` 字段直接当作已生效的路径。老游戏可能需要屏幕键盘进入按键设置。只支持键盘的游戏可在 Madeira 选键盘映射，单独检查菜单和战斗。
 3. 在空槽保存，正常退出游戏，重启后读取并核对进度。再做一次断开电脑后的冷启动。把可离线游玩、无需电脑启动和无需续签分别记录。
 4. 向机主交付设备与版本、启动入口、已验证项、未验证项、备份位置、回退方法和下次续签日期。遇到故障按[报告模板](references/troubleshooting.md#report)保留最小复现信息。
 
