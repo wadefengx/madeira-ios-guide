@@ -1,5 +1,12 @@
 # 版本记录
 
+## 2026-12-29 · Wi‑Fi 与 JIT 边界、离线热点
+
+- 修正 JIT 网络说明：iPhone 纯蜂窝或只开 WLAN 未关联网络时 LocalDevVPN 回环会失败，实际加入 Wi‑Fi 后成功；Wi‑Fi 不需要能访问互联网。若 LocalDevVPN 已连接，飞行模式或完全无网络时回环仍可用；2026-12-29 13:08 真机日志在无互联网下重开 Madeira，Play 自动启用 JIT 并进入《真三国无双 4 Special》。飞行模式里无法新建尚未连接的隧道。
+- 补充分层排查：从游戏库点 Play 会自动启用 JIT（`[jit-on-play]`），没手动点 Enable JIT 不等于没用 JIT；JIT 启用后可在本次 Madeira 进程内跨断网保留，默认一进程只运行一个 Wine 会话，换游戏要上划重开并重新启用。Steam 游戏的离线启动还需要保存过离线登录，游戏详情应显示 “Can be played offline”；真机 12:26、12:59《究极风暴 4》联网启动日志记录了 `[dock-offline]` 与离线验证。
+- 新增无 Wi‑Fi 场景：可用离线旅行路由器或另一部设备热点提供真实 Wi‑Fi 关联；同一台未越狱 iPhone 没有创建 Wi‑Fi AP 的公共 API，不建议安装来路不明的“假 Wi‑Fi”应用。该方案与隧道未连接时的飞行模式启动尚未在参考 iPhone 实测。
+- 更新[常见问题](docs/08-常见问题.md)、[JIT 与 VPN](docs/04-JIT与VPN配置.md)、[设备矩阵](docs/12-设备与游戏兼容性矩阵.md)和受管 Skill。
+
 ## 2026-12-29 · iPhone 真机基础可玩
 
 - 真机新增 **iPhone 18 Pro Max / iOS 27.3.1**：以免费开发签名安装 Madeira 0.3.30 build 330，使用机主已有的 LocalDevVPN 1.3.0 成功开启 JIT。只读迁入 iPad 上正在使用的《真三国无双 4 Special》目录、按键与存档后，机主确认「可以玩了」。

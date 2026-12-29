@@ -22,6 +22,6 @@
 
 [下载 Madeira 0.3.30 和可选的 StikDebug 3.4.0](https://github.com/wadefengx/madeira-ios-guide/releases/tag/madeira-0.3.30) · [校验说明](ipa/README.md)。源码 ZIP 不含 IPA。
 
-**真机验证范围（2026-12-29）**　iPad mini 8 上已验证同团队更新、启动和 0.3.6 的《真三国无双 4 Special》Xbox 体验；iPhone 18 Pro Max（iOS 27.3.1）上已验证免费开发签名首装 Madeira 0.3.30 build 330、已有 LocalDevVPN 1.3.0 开启 JIT、只读迁入 iPad 当前游戏目录与按键存档，以及实际启动到 60 Hz 且收到 XInput 输入，机主确认基础可玩。完整战斗、主动存读档、长稳与脱机冷启动未逐项验收，不外推到其他型号。详见[设备与游戏矩阵](docs/12-设备与游戏兼容性矩阵.md)与 [Xbox 与输入](docs/06-手柄适配.md)。
+**真机验证范围（2026-12-29）**　iPad mini 8 上已验证同团队更新、启动和 0.3.6 的《真三国无双 4 Special》Xbox 体验；iPhone 18 Pro Max（iOS 27.3.1）上已验证免费开发签名首装 Madeira 0.3.30 build 330、已有 LocalDevVPN 1.3.0 在纯蜂窝时 JIT 回环失败而实际加入 Wi‑Fi 后恢复、只读迁入 iPad 当前游戏目录与按键存档，以及实际启动到 60 Hz 且收到 XInput 输入，机主确认基础可玩。13:08 无互联网日志显示飞行模式下 LocalDevVPN 隧道仍连接时，重新打开 Madeira 会在 Play 时自动启用 JIT 并进入《真三国无双 4 Special》；《究极风暴 4》12:26、12:59 联网启动日志有 `[dock-offline]` 与离线验证记录。完整战斗、主动存读档、长稳、设备重启后的冷启动、隧道未连接时的飞行模式启动、Steam 完全离线启动与离线热点未逐项验收，不外推到其他型号。详见[设备与游戏矩阵](docs/12-设备与游戏兼容性矩阵.md)、[JIT 与 VPN](docs/04-JIT与VPN配置.md)与 [Xbox 与输入](docs/06-手柄适配.md)。
 
 本包不含游戏或机主的个人签名资料。分享前不要混入自用重签包、配置、配对文件或日志。免费开发签名通常约七天，首次安装当天就记下刷新日期。

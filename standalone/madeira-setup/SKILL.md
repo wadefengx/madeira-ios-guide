@@ -43,7 +43,7 @@ description: 在 Mac 或 Windows 上协助机主给 iPhone、iPad 安装 Madeira
 
 ## 3. 首次安装，选一条路线
 
-准备可传数据的 USB 线、Wi-Fi、机主自己的 Apple 账号和可用空间。解锁并信任自己的电脑，在 Finder 或 Windows 的 Apple 设备管理工具中确认目标。仅使用机主自己的签名。
+准备可传数据的 USB 线、Wi-Fi、机主自己的 Apple 账号和可用空间。安装和配对通常需要联网；启用 JIT 时若手机正在用蜂窝数据，需要实际加入一个 Wi-Fi，但该 Wi-Fi 不必能上外网。解锁并信任自己的电脑，在 Finder 或 Windows 的 Apple 设备管理工具中确认目标。仅使用机主自己的签名。
 
 **没有 LocalDevVPN，优先 SideStore + WireGuard**
 
@@ -62,11 +62,13 @@ description: 在 Mac 或 Windows 上协助机主给 iPhone、iPad 安装 Madeira
 
 先确认当前 VPN 路线可用，不同时开启多个 VPN。按 [Madeira JIT 指南](https://github.com/willfaust/Madeira/blob/v0.3.30/docs/JIT.md) 在 Settings → JIT 明确选择方式。
 
+若手机正在使用蜂窝数据，或只打开 WLAN 没有关联网络，LocalDevVPN 的 JIT 回环会失败；先实际加入任一 Wi-Fi 网络（不需要互联网），再连 LocalDevVPN。从游戏库点 Play 时 Madeira 会自动启用 JIT，没手动点 Enable JIT 不等于没用 JIT。飞行模式或完全断网时，若 LocalDevVPN 已连接，回环仍可用，新开 Madeira 进程也能在 Play 时重新启用 JIT；若隧道尚未连接则无法在飞行模式里新建，需要先实际加入 Wi-Fi 或退出飞行模式。换游戏要上划重开 Madeira，会让 JIT 重新走启用流程；这不等于游戏可无 JIT 运行。没有可用 Wi-Fi 时，可用不接外网的旅行路由器或另一台设备热点提供真实 Wi-Fi 关联；普通未越狱 iPhone 没有自建 Wi-Fi AP 的公共 API，不要安装来源不明的“假 Wi-Fi”应用。
+
 - **系统 27**：选 Built-in StikJIT，允许本地网络，点 JIT setup → Pair in Madeira。按提示进入系统「隐私与安全性 → 开发者模式 → Pair with Madeira」，由本人输入通知里的代码。无此入口时用配对文件。
 - **系统 26**：用可信电脑按[配对说明](https://github.com/StikDebug/StikDebug/blob/main/PAIRING.md)为当前设备生成文件，在 Madeira 的 JIT setup → Import pairing file 导入。
 - **系统 18 实验**：从 [StikDebug 官方仓库](https://github.com/StikDebug/StikDebug)确认支持当前小版本的安装方式与剩余签名名额。用 iloader 生成本机配对文件，导入 **StikDebug**。确认本机回环 VPN 和开发者磁盘映像就绪，在 Madeira 选择 StikDebug。不要使用内置配对。
 
-内置方式先点 Check setup。所有路线都从 **Madeira** 点 Enable JIT。Paired、JIT、Memory+ 分开核对。JIT 未启用先查配对记录、Wi-Fi、VPN、SideStore 后台服务和磁盘映像。Memory+ 受签名影响，关闭时先用轻量游戏，不能保证大型游戏运行。
+内置方式先点 Check setup。所有路线都从 **Madeira** 点 Enable JIT。Paired、JIT、Memory+ 分开核对。JIT 未启用先查网络是否为纯蜂窝或未关联 Wi-Fi、配对记录、VPN、SideStore 后台服务和磁盘映像。Memory+ 受签名影响，关闭时先用轻量游戏，不能保证大型游戏运行。Steam 游戏若断网打不开，另查游戏详情是否已显示 “Can be played offline”；首次离线登录需要一次联网启动保存许可。
 
 经授权后，把机主有权使用的完整 Windows 游戏目录复制到「文件 → 我的 iPhone 或 iPad → Madeira → wine → drive_c → Games → 游戏名」，游戏库点 + 选择主程序。手柄先连蓝牙，再进游戏。通常先试 XInput，老游戏可试 XInput and DirectInput，切换后彻底退出游戏再开。菜单与战斗分别试。老设备先用低画质或游戏支持的 720p、30 FPS。用新槽保存，正常退出后读档，再断开电脑冷启动。
 

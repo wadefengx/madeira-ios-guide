@@ -13,7 +13,7 @@ description: 在 iPad 或 iPhone 上判断 iOS 18 和老设备兼容性、首次
 
 **已有安装**先看[升级、续签和保留键位](references/update.md)。**首次安装**按下方 1–5 走。无法打开时查[故障表](references/troubleshooting.md)。无双手柄见[独立案例](references/dw4.md)。
 
-2026-12-29 核对 [0.3.30 安装说明](https://github.com/willfaust/Madeira/tree/v0.3.30)。上游面向 iOS / iPadOS 26 及以上。mini 8 实测同团队更新和启动；iPhone 18 Pro Max / iOS 27.3.1 实测免费开发签名首装、已有 LocalDevVPN 1.3.0 开 JIT，并运行《真三国无双 4 Special》，机主确认可玩。其他型号、全新设备的 LocalDevVPN 获取和 WireGuard 路线仍需现场验证。后续先查[最新正式版](https://github.com/willfaust/Madeira/releases/latest)与对应标签的说明。下文 iPhone 与 iPad 操作相同，系统入口按设备名称对应。
+2026-12-29 核对 [0.3.30 安装说明](https://github.com/willfaust/Madeira/tree/v0.3.30)。上游面向 iOS / iPadOS 26 及以上。mini 8 实测同团队更新和启动；iPhone 18 Pro Max / iOS 27.3.1 实测免费开发签名首装、已有 LocalDevVPN 1.3.0 开 JIT，并运行《真三国无双 4 Special》，机主确认可玩。该机纯蜂窝时 LocalDevVPN 的 JIT 回环失败，实际加入 Wi-Fi 后成功；Wi-Fi 不需要能上互联网。飞行模式下若 LocalDevVPN 已连接，回环仍可用，重新打开 Madeira 后点 Play 也会自动启用 JIT（13:08 日志：无互联网但回环、JIT 与游戏启动均成功）；若隧道尚未连接，飞行模式里无法新建（LocalDevVPN #31）。从游戏库点 Play 会自动启用 JIT，没手动点 Enable JIT 不等于没用 JIT。JIT 启用后在本次 Madeira 进程内可跨断网保留，换游戏要上划重开并重新启用。其他型号、全新设备的 LocalDevVPN 获取和 WireGuard 路线仍需现场验证。后续先查[最新正式版](https://github.com/willfaust/Madeira/releases/latest)与对应标签的说明。下文 iPhone 与 iPad 操作相同，系统入口按设备名称对应。
 
 ## 给接手的 Agent
 
@@ -50,11 +50,11 @@ description: 在 iPad 或 iPhone 上判断 iOS 18 和老设备兼容性、首次
 
 - **系统 27 且提供 Pair in Madeira**。选 Built-in StikJIT，打开 Wi-Fi，允许本地网络。进入 JIT setup → Pair in Madeira，随即切到系统「设置 → 隐私与安全性 → 开发者模式 → Pair with Madeira」，输入 Madeira 通知显示的配对码。返回确认已配对。
 - **没有该入口或系统 26**。按 [StikDebug 配对指南](https://github.com/StikDebug/StikDebug-Guide/blob/main/pairing_file.md) 在可信电脑为这台设备生成配对文件。在 Madeira 的 JIT setup → Import pairing file 导入。若使用外部 StikDebug，则导入到 StikDebug，并在 Madeira 选它。重新配对后用最新文件。
-- **已有 LocalDevVPN**。连接后回 Madeira。上游记录该 App 已下架，新设备无需寻找来路不明的安装包。
+- **已有 LocalDevVPN**。若手机正在使用蜂窝数据，先让 iPhone 实际加入一个 Wi-Fi 网络（只打开 WLAN 未关联不行，Wi-Fi 不需要能上互联网），再连接 LocalDevVPN 回 Madeira。若 LocalDevVPN 已连接，飞行模式或完全无网络时回环仍可用，重新打开 Madeira 后点 Play 也会自动启用 JIT；若隧道尚未连接，飞行模式里无法新建，需先实际加入 Wi-Fi 或退出飞行模式；见[故障表](references/troubleshooting.md#offline-wifi)。上游记录该 App 已下架，新设备无需寻找来路不明的安装包。没有现成 Wi-Fi 时可用旅行路由器、另一部手机热点或电脑 Internet Sharing 提供无需互联网的普通 Wi-Fi 热点。
 - **没有 LocalDevVPN**。已配置并自刷新成功时保持隧道和 SideStore 后台连接即可。尚未导入隧道的现有 SideStore 用户按[上游 WireGuard 路线](https://github.com/willfaust/Madeira/blob/v0.3.30/docs/JIT.md#wireguard-instead-of-localdevvpn)，连 Wi-Fi，使用已设置好的 SideStore 0.7.0+ 和 [WireGuard](https://apps.apple.com/us/app/wireguard/id1441195209)。在 SideStore 的 Settings → User Customizations 将 Export WireGuard Config 分享至 WireGuard，由机主允许 VPN。开启 EMProxy (WireGuard) Server，点 Restart Now，重开 SideStore 并保持后台运行。在 WireGuard 打开 SideStore 隧道。仅安装 WireGuard 无法完成此步骤。
 - **验证**。内置方案点 Check setup，等待匹配的开发者磁盘映像挂载。两条路径均从 Madeira 点 Enable JIT。外部 StikDebug 按跳转提示完成。
 
-分别检查配对、JIT、Memory+。0.3.30 以 JIT 开启为试跑条件，Memory+ 取决于签名，单独记录。若 JIT 有红项，先查[故障表](references/troubleshooting.md)，不要承诺大型游戏可运行。下次冷启动若 JIT 失效，先连所选 VPN，再重新启用 JIT。
+分别检查配对、JIT、Memory+。0.3.30 以 JIT 开启为试跑条件，Memory+ 取决于签名，单独记录。若 JIT 有红项，先查[故障表](references/troubleshooting.md)，不要承诺大型游戏可运行。下次冷启动若 JIT 失效，若手机正在用蜂窝数据则先实际加入一个 Wi-Fi 网络，再连所选 VPN，重新启用 JIT。从游戏库点 Play 时 Madeira 会自动启用 JIT（`[jit-on-play]`），没手动点 Enable JIT 不等于没启用；判断以日志为准。JIT 启用后可在本次 Madeira 进程内跨断网保留；默认一进程只跑一个 Wine 会话，换游戏要重开并重新启用 JIT。
 
 ## 4　导入游戏
 

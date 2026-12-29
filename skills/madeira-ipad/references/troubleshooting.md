@@ -44,6 +44,8 @@ shasum -a 256 "$OUT/library.json"
 | 无法验证 App、突然打不开 | 联网、开发者信任、开发者模式、签名到期日 | 用原工具刷新。同一团队与标识下核对主 App 和扩展最早到期日，确认期限确实延长，再重新打开 |
 | 找不到 Pair with Madeira | 系统版本、Wi-Fi、本地网络权限、是否已在 App 发起配对 | 立即切到系统开发者模式页面；没有入口时走该设备的电脑配对文件路径 |
 | Paired 但 JIT 红 | 当前 JIT 方式、LocalDevVPN 或 WireGuard 与 SideStore 后台服务、其他 VPN 是否互斥 | 按机主许可处理 VPN 冲突，重新 Check setup。映像下载失败先查网络、时间、空间和版本，再点 Enable JIT |
+| Paired、LocalDevVPN 已连接，但 JIT 报无法访问本机或超时 `10.7.0.1:49152` | iPhone 是否真正关联到 Wi-Fi（设置里选中网络并出现 Wi-Fi 图标），还是仅蜂窝、仅打开 WLAN 未关联网络 | 若正在使用蜂窝数据，先实际加入任意 Wi-Fi 网络（不需要能上互联网），保持或重连 LocalDevVPN，再点 Check setup / Enable JIT。成功时日志有 `[jit-loopback] reachable ... 10.7.x` 和 `[OK] JIT enabled...`。无可用 Wi-Fi 见[离线 Wi-Fi 方案](#offline-wifi)；不要反复重装 |
+| 一款游戏断网还能玩，换游戏或重启 Madeira 后要连 Wi-Fi | 先看 `[jit-on-play]` 是否在 Play 时自动启用 JIT、LocalDevVPN 是否仍连接，再看 Steam 离线登录是否就绪 | 从游戏库点 Play 会自动启用 JIT，没手动点 Enable JIT 不是判断依据。飞行模式下 LocalDevVPN 已连接时，新开 Madeira 也能自动启用；隧道未连接则先实际加入一个 Wi-Fi 网络（不需要互联网）。Steam 游戏另查游戏详情是否显示“Can be played offline”。复现时保留 `[jit-on-play]`、`[jit-loopback]`、`[dock-offline]` 与 `session-offline-*` 日志 |
 | 找不到 helper 或 Memory+ 红 | 是否删了扩展、签名权限、版本、是否运行在容器工具内 | 核对开发签名和扩展。先备份，再考虑用原工具保留扩展重签。内存权限受限时先降低负载，记录未就绪项 |
 | 启动黑屏或闪退 | 分清 App 打不开、游戏启动失败、片头后黑屏。查 JIT、Memory+、可用空间和本次日志 | 验证主程序和资源目录，先恢复该游戏默认设置。仅在明确报缺运行库时按游戏要求使用官方组件。降低分辨率后复测，记录第一次异常 |
 | 导入后列表为空 | 是否已解压、复制完成，目录是否多嵌一层 | 游戏库点 + 重新选择正确 exe，核对相对路径。先别删除旧条目 |
@@ -53,6 +55,28 @@ shasum -a 256 "$OUT/library.json"
 | B 同时确认和返回 | 检查键盘映射里的 Enter、游戏原生映射、宏和连发 | 一次只启用一种输入方式，分别测菜单与战斗。全局交换 A/B 可能连战斗也换掉 |
 | 退出后键位丢失 | 比较改键前、退出设置后、正常结束游戏后的文件时间和内容 | 从游戏自己的结束入口退出。文件不变查保存时机和路径；文件变了又失效查云覆盖、设备编号、启动模式和另一个容器 |
 | 存档消失 | 检查应用标识、用户目录、游戏版本、云端冲突和最近写入时间 | 先复制新旧两份，找出最后有效进度。恢复一个副本到对应位置，用读档确认，禁止用空进度覆盖云端 |
+
+<a id="offline-wifi"></a>
+
+## 没有可用 Wi-Fi 时
+
+**先分清三种状态：**
+
+- **有蜂窝、未关联 Wi-Fi（含只开 WLAN 开关）**：LocalDevVPN 的 JIT 回环会失败，日志可见 `uses cell`、`Timed out connecting to 10.7.0.1:49152` 或 `Connection refused`。上游 [LocalDevVPN #31](https://github.com/jkcoxson/LocalDevVPN/issues/31) 记录这一限制；[Madeira JIT 指南](https://github.com/willfaust/Madeira/blob/v0.3.30/docs/JIT.md#localdevvpn-cellular-data-and-the-madeira-jit-shortcut) 也写明蜂窝数据占用网络时不可用。
+- **已真正关联到 Wi-Fi**：不需要互联网；成功日志为 `[jit-loopback] reachable ... 10.7.x`，随后 `[OK] JIT enabled and debugger attached.`。LocalDevVPN 用户实际加入到任一 Wi-Fi 后即恢复。
+- **飞行模式/完全无网络**：若 LocalDevVPN 已连接，回环仍可用；断网后重新打开 Madeira 也能在点 Play 时自动启用 JIT。2026-12-29 13:08 真机日志在无互联网（上传日志报 `NSURLErrorDomain -1009`）下依次出现 `[jit-on-play] JIT is not on: enabling it, then starting the game`、`[jit-loopback] reachable ... utun5 10.7.1.1`、`[OK] JIT enabled and debugger attached.`、`[OK] Debugger detached.` 与 `game shown (present)`。若 LocalDevVPN 尚未连接，飞行模式里无法新建隧道（上游 JIT 指南与 [LocalDevVPN #31](https://github.com/jkcoxson/LocalDevVPN/issues/31) 均有记录），此时需先实际加入 Wi-Fi 再连接。JIT 启用后可在本次 Madeira 进程内跨断网保留；Madeira 默认一进程只跑一个 Wine 会话，换游戏要上划重开，新进程会在 Play 时重新走启用流程。因此这不是“游戏无需 JIT 也能运行”。
+
+**“没开 JIT 也能玩”的常见误会**：从游戏库点 Play 时，0.3.30 会先自动启用 JIT 再启动游戏，日志为 `[jit-on-play] JIT is not on: enabling it, then starting the game`；只有回环失败才会在游戏启动前中断。判断有没有用到 JIT 看 `[jit-loopback] reachable`、`[OK] JIT enabled...`、`[jit-on-play] JIT is on` 和 `[step] ... JIT on`，不要以是否手动点过 Enable JIT 为准。
+
+让 iPhone 加入一个**不需要互联网的普通 Wi-Fi 热点**，可给系统一个真实 AP：
+
+- 随身/旅行路由器：不接外网，仅供电并开启 Wi-Fi，让 iPhone 连接它的 SSID。
+- 另一部手机开 Personal Hotspot，或蜂窝版 iPad 开热点；目标 iPhone 只是借这个 Wi-Fi 关联，不要求热点真的能上外网，但发射端本身要具备热点能力。
+- Mac/PC 用 Internet Sharing 创建普通 Wi-Fi 热点；需要独立的上游接口（例如 USB 或有线网）。只用同一块 Wi-Fi 上网的 Mac 不能同时用该网卡发射热点。没有上游时，网上有把 `lo0` 注册为网络服务的技巧，但会改系统网络服务，未在本机验证，不作为首选。
+
+这不是在 iPhone 上伪造 Wi-Fi，而是提供一个真实 AP 让系统关联。此类离线热点按原理可行，但尚未在参考 iPhone 上实测；连接后按正常流程重连 LocalDevVPN，再点 Check setup / Enable JIT。普通未越狱 App 只能用 `NEHotspotConfigurationManager` 加入已有网络，没有公共 API 创建系统 Wi-Fi 接口或热点供本机加入，同一部 iPhone 也不能加入自己的 Personal Hotspot。不要安装来路不明的“假 Wi-Fi”应用或改系统文件。WireGuard 同样要求 Wi-Fi，换 VPN 不能绕过。
+
+Steam 游戏的离线启动是另一层条件：Steam 必须在一次联网启动中保存离线登录并确认许可，游戏详情应显示“Can be played offline”。否则即使 JIT 已启用，也可能必须连 Wi-Fi 让 Steam 完成登录。2026-12-29 12:26、12:59 真机《NARUTO SHIPPUDEN: Ultimate Ninja STORM 4》的联网启动日志均有 `[dock-offline] enabled=1 network=up request=0 account-saved=1 game-started-online=1`，随后出现 `session-offline-logon-result=1`、`session-offline-entitled=1`、`session-offline-listed=1` 与 `game shown (game-window)`；该轮更早一次 12:24 的启动没有留下应用日志，只留有运行记录，无法判定当时卡在 JIT 还是 Steam Dock。遇到“一个游戏能离线、另一个要联网”，把 JIT 回环日志和 `[dock-offline]` / `session-offline-*` 分开看。
 
 续签和 JIT 是两件事。临行前用原签名工具验证一次刷新，并实际断开电脑冷启动。内置续签的可用性和登录方式随版本变化，参见[上游说明](https://github.com/willfaust/Madeira/blob/v0.3.30/docs/JIT.md#refreshing-the-signing)。不要把开启自动刷新视作续签成功。
 
