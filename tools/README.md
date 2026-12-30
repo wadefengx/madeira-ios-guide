@@ -1,5 +1,7 @@
 # 可选辅助工具
 
+[English](../en/tools/README.md)
+
 [返回首页](../README.md)。可完全跳过，直接按平台教程安装。这些工具不收集账号、不代签、不上传设备数据、不复制游戏库。下载会访问 GitHub。操作后再打开菜单可执行下一项。
 
 需要 [Python 3](https://www.python.org/downloads/)（建议 3.12）。Mac 双击 mac/Madeira.command，Windows 安装带 py 启动器的 Python 后双击 windows/Madeira.cmd。若被系统拦截，先核对来源和脚本内容，不关闭系统防护。也可在 tools 目录打开终端按下表运行。Windows 将 python3 换成 py -3。

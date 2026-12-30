@@ -1,0 +1,23 @@
+Choose one prompt and open the entire repository in your assistant.
+
+First install
+
+Please read en/AGENTS.md and en/skills/madeira-ipad/SKILL.md. Help me install the latest stable version of Madeira on my device. Start with a read-only check of my computer, target device, existing installation and data. If Madeira is already installed, tell me its version and expiry date first. Do not uninstall it.
+
+Check my device and the target release against en/docs/00-compatibility.md. Keep my current OS. On 18.x, only assess the external StikDebug option, explain the risks and wait for my approval to experiment. Stop any attempt to install 0.3.30 on 17.x or earlier. Pause for unknown combinations. Continue the normal install only if my setup meets the requirements.
+
+Choose the route for my platform and handle the steps you can perform. Tell me when and where I need to sign in, enter a verification code, trust a device or approve Developer Mode or VPN access. At the end, report installation, signing, pairing, JIT and Memory+ separately. List anything you could not test.
+
+Renew the signature and keep this version
+
+Please read en/AGENTS.md and en/docs/07-updates-and-renewal.md. Only renew the signature on my installed version. Record the version, build, expiry and controller mappings. Preserve the mappings we agree on. Use the original tool and signing team. If renewal requires an upgrade or uninstall, stop and explain why. Check that the version, build and mappings are unchanged and that the earliest expiry has moved forward. Mark anything you cannot confirm as unverified.
+
+Renew and upgrade without a full computer backup
+
+Use this prompt only if you have decided to skip a full backup on your computer.
+
+Please follow en/AGENTS.md and en/docs/07-updates-and-renewal.md. Check my installation source, version and expiry. Use the original tool to renew signing and upgrade in place to the latest stable release. Skip a full backup to my computer. Keep my games and controller mappings. First confirm which data we can check. Stop and explain the impact if this would require uninstalling the app, changing signing teams or overwriting saves. Compare the version, earliest expiry and mappings before and after the upgrade. Mark untested items as unverified.
+
+Advice only
+
+Please check my setup in read-only mode. Tell me what I still need, which installation method you recommend and what I should see at each step. Do not download, install, pair or change settings.

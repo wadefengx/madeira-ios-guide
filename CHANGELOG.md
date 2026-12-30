@@ -1,5 +1,11 @@
 # 版本记录
 
+[English](en/CHANGELOG.md)
+
+## 2026-12-30 · 英文版
+
+新增[英文首页](README.en.md)、13 章教程、快速开始、两种 Skill、下载与工具说明。两个 Python 入口可用 `--lang en`，默认仍为中文。版本基线和发布附件不变。
+
 ## 2026-12-29 · Wi‑Fi 与 JIT 边界、离线热点
 
 - 修正 JIT 网络说明：iPhone 纯蜂窝或只开 WLAN 未关联网络时 LocalDevVPN 回环会失败，实际加入 Wi‑Fi 后成功；Wi‑Fi 不需要能访问互联网。若 LocalDevVPN 已连接，飞行模式或完全无网络时回环仍可用；2026-12-29 13:08 真机日志在无互联网下重开 Madeira，Play 自动启用 JIT 并进入《真三国无双 4 Special》。飞行模式里无法新建尚未连接的隧道。

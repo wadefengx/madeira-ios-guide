@@ -1,5 +1,7 @@
 # IPA 文件说明 · 2026-12-28
 
+[English](../en/ipa/README.md)
+
 > 从[本仓库 Release](https://github.com/wadefengx/madeira-ios-guide/releases/tag/madeira-0.3.30) 或下表官方发布页下载。源码 ZIP 不含 IPA。下载后请核对 [SHA256SUMS](SHA256SUMS)。
 
 先读[设备兼容性检查](../docs/00-设备兼容性检查.md)。只续签时用原安装工具，不要为了续签换版本。下载好的 IPA 仍需机主的安装工具完成签名。

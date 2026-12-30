@@ -1,0 +1,4 @@
+interface:
+  display_name: "Madeira setup, updates and renewal"
+  short_description: "Set up Madeira, renew signing, and check JIT and controllers"
+  default_prompt: "Use $madeira-ipad to check my device and pick up where I left off with setup or troubleshooting."

@@ -1,0 +1,49 @@
+Madeira quick start
+
+You can open every .md file in a text editor. The paths below start in the en folder.
+
+Already have Madeira and just need to renew its signature? Go straight to docs/07-updates-and-renewal.md on any OS, including 18.x. Keep the current version and pairing.
+
+1. Check your device
+
+Open Settings → General → About. Read docs/00-compatibility.md or use option 5 in the optional helper menu. Keep your current OS.
+
+On 26.x or 27.x, continue below.
+On 18.x, skip the standard installation. Read docs/10-ios-18.md about the experimental external StikDebug option first.
+On 17.x or earlier, stop. Keep your existing apps. Madeira 0.3.30 requires at least 18.0 for the main app.
+For any other version, verify compatibility before proceeding.
+
+2. Get ready
+
+Have a USB data cable, Wi-Fi and your own Apple Account ready. Read ipa/README.md before downloading Madeira 0.3.30 and, if needed, StikDebug from the guide's release page.
+https://github.com/wadefengx/madeira-ios-guide/releases/tag/madeira-0.3.30
+
+LocalDevVPN 1.3.0 is marked DO-NOT-INSTALL. The app and VPN extension failed signature verification. This archive is for reference only. Do not install it, re-sign it or grant it VPN permissions.
+
+If you do not already have LocalDevVPN, follow docs/01-preparation.md. Import the WireGuard configuration, install SideStore, enable the tunnel and check that SideStore can refresh itself.
+
+3. Install Madeira
+
+Follow docs/02-mac.md on Mac or docs/03-windows.md on Windows. Open Madeira and check that you see the setup screen or the game library.
+
+4. Enable JIT
+
+Follow docs/04-jit-and-vpn.md to pair the device and set up the VPN. Tap Enable JIT and wait for the JIT indicator to turn green before testing a game. The Paired indicator only confirms pairing.
+
+If the phone is using cellular data, join a Wi-Fi network before enabling JIT. The network can be offline. Tapping Play in the library can enable JIT automatically, even if you never tapped Enable JIT yourself.
+
+5. Test a game
+
+Import a game you own using docs/05-games.md. For controllers, see docs/06-controllers.md. Save in an empty slot, quit and reload the save. Note the signing expiry date and refresh two days early.
+
+6. Get help
+
+For errors, start with docs/08-troubleshooting.md. Before switching devices or uninstalling Madeira, read docs/09-recovery.md. Never share passwords, verification codes or pairing files.
+
+Official Madeira releases
+https://github.com/willfaust/Madeira/releases/latest
+
+Illustrated installation guide for 0.3.30
+https://github.com/willfaust/Madeira/blob/v0.3.30/docs/guides/01-install-madeira.md
+
+For help from an AI assistant, open the entire repository in the assistant and copy the relevant prompt from AI-PROMPT.txt.
