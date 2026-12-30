@@ -1,6 +1,6 @@
 # Run PC games on iPhone and iPad with Madeira
 
-[简体中文](README.md) · **English** · [Quick start](en/QUICKSTART.txt) · [Troubleshooting](en/docs/08-troubleshooting.md)
+[简体中文](README.md#简体中文) · **English** · [Quick start](en/QUICKSTART.txt) · [Troubleshooting](en/docs/08-troubleshooting.md)
 
 This is my unofficial setup guide for [Madeira](https://github.com/willfaust/Madeira). It covers installing the app from a Mac or Windows PC, running your own games locally, and keeping your saves and controller settings when you renew or update.
 

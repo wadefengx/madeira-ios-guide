@@ -4,7 +4,7 @@
 
 > 先做[系统检查](00-设备兼容性检查.md)。18.x 改走[外部 StikDebug 实验路线](10-iOS18旧系统适配.md)，17.x 及以下停止安装 0.3.30。以下常规步骤适用于 26 / 27，勿自动升级系统。
 
-[目录](../README.md) · [官方 JIT 说明](https://github.com/willfaust/Madeira/blob/v0.3.30/docs/JIT.md) · [WireGuard 带图教程](https://github.com/willfaust/Madeira/blob/v0.3.30/docs/guides/16-jit-with-wireguard.md)
+[目录](../README.md#简体中文) · [官方 JIT 说明](https://github.com/willfaust/Madeira/blob/v0.3.30/docs/JIT.md) · [WireGuard 带图教程](https://github.com/willfaust/Madeira/blob/v0.3.30/docs/guides/16-jit-with-wireguard.md)
 
 JIT 用来执行游戏代码。每次彻底退出后可能都要重新启用。先核对三件事。
 
